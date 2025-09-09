@@ -4,26 +4,10 @@ defaults:
   run:
     shell: bash
 
-on:
-  push:
-    branches:
-      - master
-      - develop
-      - release/*
-    paths:
-      - '**/*.py'
-
-  pull_request:
-    branches:
-      - master
-      - develop
-      - release/*
-    paths:
-      - '**/*.py'
-
+on: push
 jobs:
   lint-python:
-    runs-on: ubuntu-20.04
+    runs-on: puzl-ubuntu-latest
     name: Lint job
     steps:
       - uses: actions/checkout@v2
